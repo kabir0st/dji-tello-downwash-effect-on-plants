@@ -1,4 +1,4 @@
-"""Plant motion and shape metrics from SAM masks (method: logs_justification.md §3-§5)."""
+"""Plant motion and shape metrics from SAM masks (method: README, "From video to leaf motion")."""
 
 from collections import deque
 
@@ -12,39 +12,10 @@ from helpers.masks import iter_masks
 
 LAG_S = 0.1  # shape change is measured between masks 0.1 s apart, whatever the fps
 
-# every 8th background pixel is used to fit the camera motion 
-BG_STEP = 8  
- # background points further than this from the fit are ignored (tarp flutter)
-MIN_ZOOM_PCT = 1.0  # below this the camera did not move up/down enough to fit the canopy zoom
+# every 8th background pixel is used to fit the camera motion
+BG_STEP = 8
 TAG_FRAMES = 30  # frames searched for the ArUco tag
-COLUMNS = [
-    "frame",
-    "t_s",
-    "area",
-    "cx",
-    "cy",
-    "width",
-    "height",
-    "iou_lag",
-    "flow_mean_px",
-    "flow_p95_px",
-    "ego_px",
-    "bg_residual_px",
-    "cam_scale",
-]
-
-
-def shape_metrics(m):
-    ys, xs = np.nonzero(m)
-    if len(ys) == 0:
-        return {"area": 0}
-    return {
-        "area": len(ys),
-        "cx": float(xs.mean()),
-        "cy": float(ys.mean()),
-        "width": int(xs.max() - xs.min() + 1),
-        "height": int(ys.max() - ys.min() + 1),
-    }
+COLUMNS = ["frame", "t_s", "area", "iou_lag", "flow_mean_px", "bg_residual_px"]
 
 
 def iou(a, b):
@@ -59,6 +30,7 @@ def camera_motion(flow, bg, xy):
     dst = src + flow[::BG_STEP, ::BG_STEP][sel]
     M = None
     if len(src) >= 3:
+        # background points more than 1 px from the fit are ignored (tarp flutter)
         M, _ = cv2.estimateAffinePartial2D(
             src, dst, method=cv2.RANSAC, ransacReprojThreshold=1.0
         )
@@ -67,15 +39,13 @@ def camera_motion(flow, bg, xy):
 
 def flow_metrics(flow, xy, plant, bg, M):
     # the flow the camera motion alone would cause
-    cam = xy @ M[:, :2].T + M[:, 2] - xy 
+    cam = xy @ M[:, :2].T + M[:, 2] - xy
     net = np.linalg.norm(flow - cam, axis=2)
     row = {}
     if bg.any():
         row["bg_residual_px"] = float(np.median(net[bg]))
     if plant.any():
         row["flow_mean_px"] = float(net[plant].mean())
-        row["flow_p95_px"] = float(np.percentile(net[plant], 95))
-        row["ego_px"] = float(np.linalg.norm(cam[plant], axis=1).mean())
     return row
 
 
@@ -87,8 +57,8 @@ def frame_metrics(video_path, mask_file, fps):
     kernel = np.ones((9, 9), np.uint8)
     cap = cv2.VideoCapture(video_path)
     rows, prev = [], None
-    # current frame -> frame 0, and background zoom since frame 0
-    to_first, scale = np.eye(3), 1.0 
+    # current frame -> frame 0
+    to_first = np.eye(3)
     try:
         for i, m in iter_masks(mask_file):
             ok, frame = cap.read()
@@ -111,11 +81,9 @@ def frame_metrics(video_path, mask_file, fps):
                 M = camera_motion(flow, bg, xy)
                 row |= flow_metrics(flow, xy, prev_plant, bg, M)
                 to_first = to_first @ np.linalg.inv(np.vstack([M, [0, 0, 1]]))
-                scale *= np.hypot(M[0, 0], M[1, 0])
-            row["cam_scale"] = scale
             # undo the camera motion so shape is measured as if the camera never moved
             stable = cv2.warpAffine(m.astype(np.uint8), to_first[:2], (w, h), flags=cv2.INTER_NEAREST) > 0
-            row |= shape_metrics(stable)
+            row["area"] = int(stable.sum())
             if len(history) == lag:
                 row["iou_lag"] = iou(stable, history[0])
             history.append(stable)
@@ -124,19 +92,6 @@ def frame_metrics(video_path, mask_file, fps):
     finally:
         cap.release()
     return pd.DataFrame(rows, columns=COLUMNS)
-
-
-def canopy_zoom(df):
-    # the canopy is closer than the background, so it zooms more when the drone goes up/down.
-    # fit how much extra: ln(area) = slope * ln(background zoom) + c
-    seen = df[df["area"] > 0]
-    log_area, log_scale = np.log(seen["area"]), np.log(seen["cam_scale"])
-    zoom_pct = 100 * (df["cam_scale"].max() / df["cam_scale"].min() - 1)
-    if zoom_pct < MIN_ZOOM_PCT or len(seen) < 3:
-        return zoom_pct, 0.0, log_area
-    slope = np.polyfit(log_scale, log_area, 1)[0]
-    # the canopy is never farther than the background: a negative slope is not zoom, don't remove it
-    return zoom_pct, slope, log_area - max(slope, 0.0) * log_scale
 
 
 def tag_mm_per_px(video_path):
@@ -162,20 +117,14 @@ def summarize(df, fps, mm):
     size_px = np.sqrt(df["area"].median())
     flow = df["flow_mean_px"].mean()
     residual = df["bg_residual_px"].mean()
-    zoom_pct, zoom_slope, log_area = canopy_zoom(df)
     return {
         "n_frames": len(df),
         "empty_frames": int((df["area"] == 0).sum()),
-        "zoom_pct": zoom_pct,
-        "depth_ratio": 1 + zoom_slope / 2 if zoom_slope else np.nan,
+        # mean plant motion in mm/s (mm scale: ArUco tag on the phone, hover height on the drone)
         "flow_mm_s": flow * fps * mm,
-        "flow_p95_mm_s": df["flow_p95_px"].mean() * fps * mm,
-        "ego_mm_s": df["ego_px"].mean() * fps * mm,
+        # the same in plant-sizes per second: px / px, so it needs no mm scale
         "flow_rel_s": flow * fps / size_px,
+        # plant motion / leftover background motion after removing the camera motion
         "signal_ratio": flow / residual if residual else np.nan,
         "shape_change": (1 - df["iou_lag"]).mean(),
-        "area_cv": log_area.std(),
-        "jitter_rel": np.hypot(df["cx"].std(), df["cy"].std()) / size_px,
-        "height_mm": df["height"].median() * mm,
-        "width_mm": df["width"].median() * mm,
     }
