@@ -9,73 +9,73 @@
    "cam": "phone",
    "side_wind": false,
    "condition": "hover_30",
-   "flow_mm_s": 41.0615254422
+   "flow_mm_s": 41.0615254411
   },
   {
    "cam": "phone",
    "side_wind": false,
    "condition": "hover_50",
-   "flow_mm_s": 50.6101147641
+   "flow_mm_s": 50.6101147658
   },
   {
    "cam": "phone",
    "side_wind": false,
    "condition": "ref",
-   "flow_mm_s": 4.556763437
+   "flow_mm_s": 4.5567634371
   },
   {
    "cam": "phone",
    "side_wind": true,
    "condition": "hover_30",
-   "flow_mm_s": 66.5088675183
+   "flow_mm_s": 66.5088675166
   },
   {
    "cam": "phone",
    "side_wind": true,
    "condition": "hover_50",
-   "flow_mm_s": 73.0402791826
+   "flow_mm_s": 73.0402791817
   },
   {
    "cam": "phone",
    "side_wind": true,
    "condition": "ref",
-   "flow_mm_s": 46.5868796689
+   "flow_mm_s": 46.5868796698
   },
   {
    "cam": "video",
    "side_wind": false,
    "condition": "hover_30",
-   "flow_mm_s": 22.3489890883
+   "flow_mm_s": 23.8564393432
   },
   {
    "cam": "video",
    "side_wind": false,
    "condition": "hover_50",
-   "flow_mm_s": 36.4743808478
+   "flow_mm_s": 34.9367897775
   },
   {
    "cam": "video",
    "side_wind": false,
    "condition": "ref",
-   "flow_mm_s": 0.8382897077
+   "flow_mm_s": 0.7624117361
   },
   {
    "cam": "video",
    "side_wind": true,
    "condition": "hover_30",
-   "flow_mm_s": 39.9550113545
+   "flow_mm_s": 42.035714332
   },
   {
    "cam": "video",
    "side_wind": true,
    "condition": "hover_50",
-   "flow_mm_s": 42.1933294062
+   "flow_mm_s": 41.6282235688
   },
   {
    "cam": "video",
    "side_wind": true,
    "condition": "ref",
-   "flow_mm_s": 23.1698251797
+   "flow_mm_s": 21.1275189243
   }
  ],
  "ratios": [
@@ -216,8 +216,8 @@
    "comparison": "hover 50 cm vs reference, fan off",
    "cam": "video",
    "plant": "burdock",
-   "flow_rel_s": 50.6347275483,
-   "shape_change": 4.9707021858
+   "flow_rel_s": 37.5705484059,
+   "shape_change": 4.1868242305
   },
   {
    "comparison": "hover 50 cm vs reference, fan off",
@@ -580,8 +580,8 @@
    "comparison": "hover 30 cm vs 50 cm, fan off",
    "cam": "video",
    "plant": "burdock",
-   "flow_rel_s": 0.743435125,
-   "shape_change": 0.61098661
+   "flow_rel_s": 1.0019453163,
+   "shape_change": 0.7253785473
   },
   {
    "comparison": "hover 30 cm vs 50 cm, fan off",
@@ -627,6 +627,8 @@
    "plants": 5,
    "increased": 5,
    "median_x": 9.0722771607,
+   "min_x": 4.1458191738,
+   "max_x": 21.3337471672,
    "p": 0.0625
   },
   {
@@ -636,6 +638,8 @@
    "plants": 5,
    "increased": 5,
    "median_x": 2.8339730722,
+   "min_x": 1.8936804884,
+   "max_x": 10.0793863428,
    "p": 0.0625
   },
   {
@@ -645,6 +649,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 41.4277421896,
+   "min_x": 4.1502937009,
+   "max_x": 95.9226549006,
    "p": 0.0078125
   },
   {
@@ -654,6 +660,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 10.6797563942,
+   "min_x": 2.5410046121,
+   "max_x": 27.3908265831,
    "p": 0.0078125
   },
   {
@@ -663,6 +671,8 @@
    "plants": 4,
    "increased": 4,
    "median_x": 14.3779414558,
+   "min_x": 6.0882299847,
+   "max_x": 20.3892982932,
    "p": 0.125
   },
   {
@@ -672,6 +682,8 @@
    "plants": 4,
    "increased": 4,
    "median_x": 4.9178665456,
+   "min_x": 2.5970902684,
+   "max_x": 10.3192613637,
    "p": 0.125
   },
   {
@@ -680,7 +692,9 @@
    "metric": "flow_rel_s",
    "plants": 8,
    "increased": 8,
-   "median_x": 49.1299101248,
+   "median_x": 42.6460473511,
+   "min_x": 5.5640845219,
+   "max_x": 96.8222858833,
    "p": 0.0078125
   },
   {
@@ -690,6 +704,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 10.6139290556,
+   "min_x": 2.5968859035,
+   "max_x": 34.489458645,
    "p": 0.0078125
   },
   {
@@ -699,6 +715,8 @@
    "plants": 5,
    "increased": 5,
    "median_x": 7.2481941848,
+   "min_x": 2.598423675,
+   "max_x": 20.5972745978,
    "p": 0.0625
   },
   {
@@ -708,6 +726,8 @@
    "plants": 5,
    "increased": 5,
    "median_x": 4.3316685792,
+   "min_x": 1.865216063,
+   "max_x": 10.221560964,
    "p": 0.0625
   },
   {
@@ -717,6 +737,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 28.8195105992,
+   "min_x": 2.3568185389,
+   "max_x": 69.6072944003,
    "p": 0.0078125
   },
   {
@@ -726,6 +748,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 4.8209745918,
+   "min_x": 1.1940995542,
+   "max_x": 22.4773157857,
    "p": 0.0078125
   },
   {
@@ -735,6 +759,8 @@
    "plants": 5,
    "increased": 5,
    "median_x": 1.982124726,
+   "min_x": 1.2029319604,
+   "max_x": 2.568735943,
    "p": 0.0625
   },
   {
@@ -744,6 +770,8 @@
    "plants": 5,
    "increased": 5,
    "median_x": 1.6233645512,
+   "min_x": 1.0939370584,
+   "max_x": 1.7262864924,
    "p": 0.0625
   },
   {
@@ -753,6 +781,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 2.5306446787,
+   "min_x": 1.1122249401,
+   "max_x": 9.6985552112,
    "p": 0.0078125
   },
   {
@@ -762,6 +792,8 @@
    "plants": 8,
    "increased": 8,
    "median_x": 2.0546964287,
+   "min_x": 1.1957010892,
+   "max_x": 3.4491335607,
    "p": 0.0078125
   },
   {
@@ -771,6 +803,8 @@
    "plants": 4,
    "increased": 4,
    "median_x": 2.3200780956,
+   "min_x": 1.0529942041,
+   "max_x": 3.0270651102,
    "p": 0.125
   },
   {
@@ -780,6 +814,8 @@
    "plants": 4,
    "increased": 3,
    "median_x": 1.525253152,
+   "min_x": 0.9627828243,
+   "max_x": 1.8460174719,
    "p": 0.625
   },
   {
@@ -789,6 +825,8 @@
    "plants": 7,
    "increased": 7,
    "median_x": 2.1686186557,
+   "min_x": 1.1246931372,
+   "max_x": 3.1268169303,
    "p": 0.015625
   },
   {
@@ -798,6 +836,8 @@
    "plants": 7,
    "increased": 7,
    "median_x": 2.149443654,
+   "min_x": 1.0203719833,
+   "max_x": 3.1501006625,
    "p": 0.015625
   },
   {
@@ -807,6 +847,8 @@
    "plants": 7,
    "increased": 2,
    "median_x": 0.8379464051,
+   "min_x": 0.6719116176,
+   "max_x": 1.5866344159,
    "p": 0.453125
   },
   {
@@ -816,6 +858,8 @@
    "plants": 7,
    "increased": 2,
    "median_x": 0.7654159116,
+   "min_x": 0.5064678411,
+   "max_x": 2.053346601,
    "p": 0.453125
   },
   {
@@ -823,9 +867,11 @@
    "comparison": "hover 30 cm vs 50 cm, fan off",
    "metric": "flow_rel_s",
    "plants": 8,
-   "increased": 3,
-   "median_x": 0.9266424131,
-   "p": 0.7265625
+   "increased": 4,
+   "median_x": 0.9963268735,
+   "min_x": 0.546671032,
+   "max_x": 1.4504420017,
+   "p": 1.0
   },
   {
    "cam": "video",
@@ -834,6 +880,8 @@
    "plants": 8,
    "increased": 4,
    "median_x": 0.9992843153,
+   "min_x": 0.5151309225,
+   "max_x": 1.5445783611,
    "p": 1.0
   }
  ]

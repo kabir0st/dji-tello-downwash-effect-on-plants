@@ -108,6 +108,8 @@ def tag_mm_per_px(video_path):
 
 
 def mm_per_px(run, cam):
+    # phone: the ArUco tag. drone: the run's height and the calibrated focal length, used only on the
+    # reference runs (drone mounted at a measured height) to size the plant; see generate_metrics.py
     if cam == "phone":
         return tag_mm_per_px(run[cam])
     return run["height_cm"] * 10 / TELLO_FOCAL_PX
@@ -120,7 +122,8 @@ def summarize(df, fps, mm):
     return {
         "n_frames": len(df),
         "empty_frames": int((df["area"] == 0).sum()),
-        # mean plant motion in mm/s (mm scale: ArUco tag on the phone, hover height on the drone)
+        "size_px": size_px,
+        # mean plant motion in mm/s (phone: ArUco tag; drone: replaced in generate_metrics.py)
         "flow_mm_s": flow * fps * mm,
         # the same in plant-sizes per second: px / px, so it needs no mm scale
         "flow_rel_s": flow * fps / size_px,

@@ -29,6 +29,32 @@ def load_frames(run, cam, masks, fps):
     return df
 
 
+def drop_landing(run, cam, df):
+    """Drone camera, hover runs: drop frames from 1 s before the drone falls below half its hover height."""
+    if cam != "video" or run["run_info"]["run_type"] != "HoverRun":
+        return df
+    h = run["telemetry"][["t_s", "h"]]
+    low = h.loc[h["h"] < h["h"].median() / 2, "t_s"]
+    return df if low.empty else df[df["t_s"] < low.iloc[0] - 1.0]
+
+
+def drone_mm_from_plant_size(df):
+    """Drone camera: mm/s = motion relative to plant size (1/s) x the plant's size in mm.
+
+    The hover height often differed from the nominal 30/50 cm, so it can't set the mm scale.
+    Each plant's size is measured instead in its fan-off reference clip(s), where the drone
+    was mounted at a measured height. Within a plant, mm/s then compares like flow_rel_s.
+    """
+    drone = df["cam"] == "video"
+    ref = drone & (df["condition"] == "ref") & ~df["side_wind"]
+    size_mm = (df.loc[ref, "size_px"] * df.loc[ref, "mm_per_px"]).groupby(df.loc[ref, "plant"]).mean()
+    plant_mm = df.loc[drone, "plant"].map(size_mm)
+    df.loc[drone, "plant_size_mm"] = plant_mm
+    df.loc[drone, "mm_per_px"] = plant_mm / df.loc[drone, "size_px"]
+    df.loc[drone, "flow_mm_s"] = df.loc[drone, "flow_rel_s"] * plant_mm
+    return df
+
+
 def main():
     rows = []
     for plant, run, cam in iter_clips():
@@ -40,7 +66,7 @@ def main():
             print(f"skipped {clip_id} {cam}: masks {reason}")
             continue
         fps = clip_fps(run, cam)
-        df = load_frames(run, cam, masks, fps)
+        df = drop_landing(run, cam, load_frames(run, cam, masks, fps))
         mm = mm_per_px(run, cam)
         rows.append(
             {
@@ -60,7 +86,7 @@ def main():
         )
     out = METRICS_DIR / "clips.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_json(out, orient="records", indent=1)
+    drone_mm_from_plant_size(pd.DataFrame(rows)).to_json(out, orient="records", indent=1)
     print(f"saved {len(rows)} clips to {out}")
 
 

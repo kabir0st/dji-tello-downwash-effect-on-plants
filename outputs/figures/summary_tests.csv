@@ -1,0 +1,13 @@
+comparison,metric,plants,increased,median_x,min_x,max_x,p
+"hover 30 cm vs reference, fan off",flow_rel_s,8,8,41.4277,4.1503,95.9227,0.0078
+"hover 30 cm vs reference, fan off",shape_change,8,8,10.6798,2.541,27.3908,0.0078
+"hover 50 cm vs reference, fan off",flow_rel_s,8,8,42.646,5.5641,96.8223,0.0078
+"hover 50 cm vs reference, fan off",shape_change,8,8,10.6139,2.5969,34.4895,0.0078
+"fan on vs off, drone not flying",flow_rel_s,8,8,28.8195,2.3568,69.6073,0.0078
+"fan on vs off, drone not flying",shape_change,8,8,4.821,1.1941,22.4773,0.0078
+"hover 30 cm vs reference, fan on",flow_rel_s,8,8,2.5306,1.1122,9.6986,0.0078
+"hover 30 cm vs reference, fan on",shape_change,8,8,2.0547,1.1957,3.4491,0.0078
+"hover 50 cm vs reference, fan on",flow_rel_s,7,7,2.1686,1.1247,3.1268,0.0156
+"hover 50 cm vs reference, fan on",shape_change,7,7,2.1494,1.0204,3.1501,0.0156
+"hover 30 cm vs 50 cm, fan off",flow_rel_s,8,4,0.9963,0.5467,1.4504,1.0
+"hover 30 cm vs 50 cm, fan off",shape_change,8,4,0.9993,0.5151,1.5446,1.0

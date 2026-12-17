@@ -10,3 +10,5 @@ data/
 data.rar
 *.rar
 processed*
+outputs/video/
+logs*

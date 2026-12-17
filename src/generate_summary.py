@@ -58,6 +58,8 @@ def tests(ratios):
                     "plants": len(r),
                     "increased": up,
                     "median_x": float(np.median(r)),
+                    "min_x": float(r.min()),
+                    "max_x": float(r.max()),
                     "p": binomtest(up, len(r)).pvalue,
                 }
             )
