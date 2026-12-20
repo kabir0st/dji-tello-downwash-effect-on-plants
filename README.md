@@ -2,7 +2,7 @@
 
 Nano drones are well suited to close-range multispectral imaging (NDVI, NIR) of individual plants, but at that range the plant sits inside the rotor downwash. We hovered an 80 g DJI Tello 30 cm and 50 cm above 8 potted plants and measured the resulting leaf motion with optical flow.
 
-▶ **Video:** https://youtu.be/NWQLOaltLjE
+▶ **Video:** https://www.youtube.com/watch?v=xyuoW6EibxE
 
 ![Perilla under a hovering Tello](docs/preview.gif)
 
@@ -130,7 +130,7 @@ uv run python generate_summary.py       # statistics
 ```
 
 - **GPU dependencies:** `annotate.py` and `generate_tracking_mask.py` require `torch` and `transformers`. They are commented out in `pyproject.toml`; enable them on a GPU machine.
-- **Raw videos (2 GB)** are not included. Place them in `data/p<N>_<plant>/<ReferenceRun|HoverRun>/h<height>_r<run>/`, where `r2` is the fan-on run.
+- **Raw data (2 GB)** is not in the repository. Download [downwash-clean-data.rar](https://drive.google.com/file/d/1UcObBrlZ-P-hkVl7ZSvS-638gnCgggF2/view?usp=sharing) from Google Drive and extract it in the repository root. This creates `data/p<N>_<plant>/<ReferenceRun|HoverRun>/h<height>_r<run>/`, where `r2` is the fan-on run.
 - **Other scripts:** recording and flight-test scripts are in `drone_control/`, and literature for each step is in [references.md](references.md).
 
 ## Team
