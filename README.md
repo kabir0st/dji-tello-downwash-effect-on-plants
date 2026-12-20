@@ -25,7 +25,7 @@ A nano drone hovering this close therefore images a canopy that is moving and ch
 
 - **Plants:** perilla, burdock, lemon balm, calendula, wild strawberry, avocado, palledium, asparagus.
 - **Wind:** a desk fan blowing from the side.
-- **Cameras:** we filmed each run with two cameras at once, giving 88 clips (48 from the drone, 10–20 s each; 40 from the phone, 3–17 s each).
+- **Cameras:** we filmed the runs with two cameras at once, giving 88 clips (48 from the drone, 10–20 s each; 40 from the phone, 3–17 s each; 8 runs have no phone clip). The drone camera gives the main results, and the phone checks them from a second angle.
   - The Tello's downward camera records 960 × 720 at about 30 fps, with telemetry at 10 Hz. We calibrated its focal length with a ChArUco board ([camera_calibration/](camera_calibration/)): 930.7 px, with 0.15 px RMS error over 70 images. Lens distortion is under 1 px over most of the frame, so we did not undistort the frames.
   - A Pixel 7a on a tripod filmed from the side at 60 fps, with a 50 mm ArUco marker in the plane of the leaves.
 
@@ -45,7 +45,7 @@ A nano drone hovering this close therefore images a canopy that is moving and ch
    - The plant is the unit of analysis. We divide each plant's value by its own reference value, from the same camera with the same fan setting.
    - We report the median ratio across plants, its range, and a two-sided sign test. With 8 plants, 8 of 8 moving more gives p = 0.008.
    - Motion is the primary outcome. With Holm correction over its five drone-camera comparisons against a reference (all rows of Table 1 except the last), each adjusted p is 0.039.
-   - The phone camera has a reference for only 4–5 plants, so its smallest possible p is 0.06. We use it to check that the direction of each effect agrees.
+   - The phone camera is a cross-check, not a main result. We analyse it the same way as the drone camera but never pool the two. Only 5 of the 8 plants have a phone reference clip (calendula, avocado and asparagus have none), and only 4 of those also have a phone clip at 50 cm. Its smallest possible p is therefore 0.06, against 0.008 with all 8 plants, so we only check that the direction of each effect agrees.
 
 ## Results
 
@@ -64,7 +64,7 @@ A nano drone hovering this close therefore images a canopy that is moving and ch
 - **The drone added motion even in side wind.** The fan alone raised leaf motion to 21 mm/s. Hovering in the same wind roughly doubled it (2.5× at 30 cm, 8 of 8 plants; 2.2× at 50 cm, 7 of 7), to 42 mm/s. Both conditions involve real motion here, so these ratios are the most informative.
 - **Shape change followed motion.** The plant outline changed about 11× more over 0.1 s while the drone hovered (8 of 8 plants), and about 2× more when it hovered in side wind.
 - **Hover height made no consistent difference.** Leaf motion was the same at 30 and 50 cm in median (1.00×; 4 of 8 plants moved more at 30 cm). For some plants the actual height difference was smaller than planned (see Interpretation).
-- **The phone camera agreed in direction.** Every plant with a phone reference moved more while the drone hovered (median 9.1–14×), and both cameras gave side-wind ratios of about 2×.
+- **The phone camera agreed in direction.** Every plant with a phone reference moved more while the drone hovered (median 9.1–14×), and both cameras gave side-wind ratios of about 2×. The phone's shape change also rose: 2.8× at 30 cm (5 of 5 plants) and 4.9× at 50 cm (4 of 4) with the fan off, and 1.6× (5 of 5) and 1.5× (3 of 4) with the fan on. The one exception was lemon balm at 50 cm with the fan on (0.96×).
 - **Soft-leaved plants moved the most.** While hovering, lemon balm (74–86 mm/s) and perilla (60–88 mm/s) moved the most; burdock, palledium and asparagus moved the least (16–29 mm/s).
 
 ![Results across all plants](docs/summary.jpg)
@@ -100,6 +100,7 @@ Mitigations worth testing:
 - **Hover only,** at two heights; we did not test forward flight.
 - **2D motion only:** optical flow captures motion in the image plane.
 - **Residual camera motion:** after compensation, plant motion in the median hover clip is 5× (drone) and 8× (phone) the leftover background motion. The plant is also closer to the drone camera than the background, so drone drift that the background fit removes still shifts the plant slightly (parallax), which can add to hover motion on the drone camera. The tripod-mounted phone has no camera motion and shows the same direction of effect for every plant.
+- **Incomplete phone data:** 8 of the 48 runs have no phone clip, which leaves three plants without a phone reference. In 6 phone clips the ArUco marker was not detected, so they have no mm/s value. Motion (1/s) and the ratios need no scale and are unaffected.
 - **Hover height:** the drone's actual height above the plant varied from the nominal 30 and 50 cm. The motion metric and every ratio are unaffected, because they are relative to the plant's size in the image, and the mm/s figures use the plant's size from the reference clip for the same reason. The 30 vs 50 cm comparison, however, is weak.
 
 ## Payload flight tests
