@@ -103,20 +103,6 @@ Mitigations worth testing:
 - **Incomplete phone data:** 8 of the 48 runs have no phone clip, which leaves three plants without a phone reference. In 6 phone clips the ArUco marker was not detected, so they have no mm/s value. Motion (1/s) and the ratios need no scale and are unaffected.
 - **Hover height:** the drone's actual height above the plant varied from the nominal 30 and 50 cm. The motion metric and every ratio are unaffected, because they are relative to the plant's size in the image, and the mm/s figures use the plant's size from the reference clip for the same reason. The 30 vs 50 cm comparison, however, is weak.
 
-## Payload flight tests
-
-We flew the Tello with 20–60 g of payload to see whether it can carry a small sensor. The table covers flights longer than 1 min ([logs](drone_control/FlightTestHarness/logs/)).
-
-| Payload | Flights | Battery use | Max. internal temperature |
-|---|---|---|---|
-| 20 g | 4 | 18–24 %/min | 72–90 °C |
-| 40 g | 1 | 29 %/min | 78 °C |
-| 60 g | 1 | 30 %/min | 86 °C |
-
-- At 40–60 g, battery drain was about 1.5× that at 20 g.
-- The 60 g flight lasted 2.7 min before the drone landed automatically at 19 %.
-- We did not record a full-length flight without payload for comparison.
-
 ## Reproduction
 
 Requires Python 3.13 and [uv](https://docs.astral.sh/uv/). Run from `src/`:
